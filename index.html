@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where the Locals Go — 15 Overlooked Beach Towns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0c0d10;
+  --bg2: #111318;
+  --card: #14161d;
+  --card-hover: #17192100;
+  --gold: #c4a06a;
+  --gold-dim: rgba(196,160,106,0.12);
+  --gold-border: rgba(196,160,106,0.28);
+  --text: #e2dbd1;
+  --text-b: #a39a8f;
+  --text-c: #5c5750;
+  --border: rgba(255,255,255,0.065);
+  --border-b: rgba(255,255,255,0.04);
+  --europe: #c4a06a;
+  --americas: #7baf8c;
+  --asia: #c47a6a;
+  --other: #6a8fc4;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ───────────────────────────── */
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 72px 32px 56px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 9vw, 96px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-intro {
+  max-width: 580px;
+  font-size: 15px;
+  color: var(--text-b);
+  line-height: 1.8;
+}
+
+.hero-meta {
+  margin-top: 36px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-c);
+  font-weight: 400;
+}
+
+/* ── FILTER ─────────────────────────── */
+.filter-bar {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-c);
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 0.5px solid var(--border);
+  color: var(--text-c);
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  font-weight: 400;
+}
+
+.filter-btn:hover { border-color: var(--gold-border); color: var(--text-b); }
+.filter-btn.active { border-color: var(--gold); color: var(--gold); }
+
+/* ── CARDS ───────────────────────────── */
+.cards-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-left: 3px solid var(--rc, var(--gold));
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.25s;
+}
+
+.card:hover { border-color: var(--gold-border); }
+.card:hover { border-left-color: var(--rc, var(--gold)); }
+
+/* Card header */
+.card-head {
+  padding: 26px 30px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--text-c);
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+  user-select: none;
+}
+
+.card-title { flex: 1; }
+
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.05;
+  margin-bottom: 3px;
+}
+
+.card-loc {
+  font-size: 11px;
+  color: var(--text-c);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.vs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--gold-dim);
+  border: 0.5px solid var(--gold-border);
+  border-radius: 2px;
+  padding: 4px 11px 4px 9px;
+}
+
+.vs-word {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-c);
+  font-weight: 500;
+}
+
+.vs-name {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+/* Card body */
+.card-body {
+  padding: 24px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sect { padding: 14px 0; border-bottom: 0.5px solid var(--border-b); }
+.sect:last-child { border-bottom: none; padding-bottom: 0; }
+.sect:first-child { padding-top: 0; }
+
+.slabel {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 7px;
+  font-family: 'Jost', sans-serif;
+}
+
+.stext {
+  font-size: 13.5px;
+  color: var(--text-b);
+  line-height: 1.78;
+  font-weight: 300;
+}
+
+.three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.three-col-item {}
+
+/* Trio — bottom of card */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 0.5px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 18px;
+  background: rgba(0,0,0,0.25);
+}
+
+.trio-cell {
+  padding: 16px 18px;
+  border-right: 0.5px solid var(--border);
+}
+
+.trio-cell:last-child { border-right: none; }
+
+.trio-label {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.trio-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+
+.trio-desc {
+  font-size: 12px;
+  color: var(--text-c);
+  line-height: 1.65;
+}
+
+.card.hidden { display: none; }
+
+/* ── FOOTER ─────────────────────────── */
+footer {
+  text-align: center;
+  padding: 40px 24px 48px;
+  border-top: 0.5px solid var(--border);
+  font-size: 11px;
+  color: var(--text-c);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+footer span {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ── RESPONSIVE ─────────────────────── */
+@media (max-width: 640px) {
+  .hero { padding: 48px 20px 40px; }
+  .filter-bar, .cards-grid { padding-left: 20px; padding-right: 20px; }
+  .card-head { flex-direction: column; gap: 8px; padding: 20px; }
+  .card-body { padding: 16px 20px 20px; }
+  .card-num { font-size: 38px; }
+  .three { grid-template-columns: 1fr; gap: 12px; }
+  .trio { grid-template-columns: 1fr; }
+  .trio-cell { border-right: none; border-bottom: 0.5px solid var(--border); }
+  .trio-cell:last-child { border-bottom: none; }
+  .hero-meta { gap: 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">A Field Guide to the Overlooked</p>
+  <h1>Where the<br><em>Locals</em> Go</h1>
+  <p class="hero-intro">Fifteen beach towns — each beloved by the people who live nearby, each overshadowed by a louder neighbor. Not resorts. Not day trips. Places with rental infrastructure, grocery stores, and real life happening around them. Places where you could stay a month and start to feel like you belong.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="hero-stat-num">15</span><span class="hero-stat-label">Destinations</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Countries</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Regions</span></div>
+  </div>
+</header>
+
+<nav class="filter-bar" id="filterBar">
+  <span class="filter-label">Filter</span>
+  <button class="filter-btn active" data-region="all">All</button>
+  <button class="filter-btn" data-region="europe">Europe</button>
+  <button class="filter-btn" data-region="americas">Americas</button>
+  <button class="filter-btn" data-region="asia">Asia-Pacific</button>
+  <button class="filter-btn" data-region="other">Black Sea · Red Sea</button>
+</nav>
+
+<main class="cards-grid" id="cardsGrid"></main>
+
+<footer>
+  <span>Where the Locals Go</span> &nbsp;·&nbsp; A field guide to fifteen overlooked beach towns, worldwide.
+</footer>
+
+<script>
+const RC = { europe:'#c4a06a', americas:'#7baf8c', asia:'#c47a6a', other:'#6a8fc4' };
+
+const towns = [
+
+// ── EUROPE ────────────────────────────────────────────────────────────────────
+
+{
+  num:'01', name:'Sozopol', loc:'Bulgaria · Black Sea', rk:'europe',
+  vs:'Sunny Beach (Slanchev Bryag)',
+  history:'Founded around 610 BC by Milesian Greeks as <i>Apollonia Pontica</i> — a trading colony and the first major Black Sea port. Renamed Sozopol, meaning City of Salvation, during the Byzantine period. The old town sits on a narrow rocky peninsula of wooden houses built on stilts above the waterline, many dating to the 18th and 19th centuries. In 2010, excavations beneath the church on the nearby island of Sv. Ivan uncovered a reliquary that Bulgarian authorities identified as the bones of St. John the Baptist — generating brief international headlines and renewing the town\'s medieval religious identity.',
+  culture:'The Apollonia Arts Festival, held each September, is Bulgaria\'s oldest arts gathering — drawing musicians, theater companies, and poets from across the country to perform in the ancient amphitheater. The town has attracted Bulgarian artists since the early 20th century; studios and small galleries are woven into the old town\'s wooden buildings. A working fishing port still operates year-round, and the morning catch arrives daily at the small harbor market.',
+  residents:'Approximately 5,000 permanent residents: fishing families who have worked the Black Sea for generations, artists and academics who chose to stay year-round, and a small service economy. The population multiplies dramatically in July and August with Bulgarian summer vacationers.',
+  known:'Ancient Greek and Byzantine ruins; the UNESCO-candidate wooden old town architecture; the Apollonia Arts Festival; extraordinary Black Sea seafood; the island of Sv. Ivan with its early Christian monastery remains and the reliquary of St. John.',
+  lodging:'Apartments and rooms within the old town\'s historic wooden houses dominate — rented directly through locals or via Bulgarian holiday agencies. Small family-run guesthouses (kashti) are numerous throughout. The rental market is well-developed and largely operates below international booking platforms.',
+  beach:'Two beaches. South Beach is long, sandy, and calm — the primary family beach. North Beach is narrower and more local in character. The Black Sea reaches 26°C in August, is significantly less salty than the Mediterranean, and is generally flat. Water clarity is good. Not postcard-blue, but warm, swimmable, and unfussy.',
+  activities:'Walk the labyrinthine lanes of the old town: the Church of St. George (6th century), the Church of St. Zosim, and the Archaeological Museum with its Apollonia Pontica collection. Take a boat trip to Sv. Ivan Island. Day-trip south to Sinemorets, where the Veleka River meets the sea at one of Bulgaria\'s most pristine and barely-touched beaches. Time a visit in September for the arts festival.',
+  dish:{name:'Ribena Chorba',desc:'Black Sea fisherman\'s soup — a clear, robust broth of whatever came off the boat that morning, with tomato, potato, and herbs. Eaten with torn bread and a carafe of local white.'},
+  drink:{name:'Dimyat',desc:'An indigenous Black Sea white grape variety, produced in the nearby Pomorie and Sungurlare regions. Crisp, slightly aromatic, ideally suited to seafood. The local rakia — grape or plum brandy — is the traditional aperitivo ritual before dinner.'},
+  souvenir:{name:'Hand-painted Orthodox Icon',desc:'Produced by working iconographers in the old town\'s studios. Small, affordable, and genuinely made here. Look for work on aged wood — not the tourist-store reproductions sold in bags by the harbor.'}
+},
+
+{
+  num:'02', name:'Sète', loc:'France · Languedoc', rk:'europe',
+  vs:'Montpellier · Marseille',
+  history:'Founded entirely by royal decree in 1666, when Louis XIV needed an Atlantic-facing port to compete with Genoa and Marseille. Engineers drove a channel through a narrow sandbar between the Étang de Thau lagoon and the Mediterranean, and a town grew up on either side of it — giving Sète its defining character as a city of canals and bridges. It became the birthplace of two great French artists: the poet Paul Valéry (1871) and the singer-songwriter Georges Brassens (1921). In the 19th century, a wave of Sicilian and Neapolitan immigrants arrived to work the tuna fishing industry, permanently reshaping the town\'s food culture.',
+  culture:'The Joutes Nautiques — a uniquely Sétois tradition of water jousting, where men in boats attempt to knock each other into the canal with long lances — takes place every summer and draws enormous local crowds. The Italian-Sicilian food inheritance runs deep: the tielle (octopus pie), morue à la sétoise, and the raw oysters cultivated in the Étang de Thau are all products of that cultural layering. The town\'s two famous cemeteries, where Valéry and Brassens are buried overlooking the sea, remain pilgrimage sites.',
+  residents:'Working fishing and port families, oystermen and shellfish cultivators from the Thau lagoon, academics (a significant university presence), a community of musicians and artists, and a growing population of French families who moved from Montpellier and Marseille for the cheaper, more human-scaled life.',
+  known:'The tielle sétoise, raw Thau lagoon oysters, the canal system, the water jousting tournament, the Musée Paul Valéry, the Brassens museum, and one of the most honest fish markets in the south of France.',
+  lodging:'Apartment rentals along the canals and near La Corniche beach, managed through French holiday rental agencies or direct. A range of small hotels in the town center. The rental supply is solid and not overpriced relative to the Côte d\'Azur.',
+  beach:'La Corniche — a long, wide, sandy Mediterranean beach west of the town center with good waves and clean water. The lagoon side offers flat, calm water for kayaking. The beach infrastructure is French-practical rather than resort-pampered.',
+  activities:'Take the cable car up Mont Saint-Clair for the panorama over the lagoon and the sea. Visit the Musée Paul Valéry, one of the best small art museums in Languedoc. Arrange a morning boat tour of the Étang de Thau to visit an oyster producer. Attend the Joutes in summer. The Brassens museum is small, intimate, and surprisingly moving.',
+  dish:{name:'Tielle Sétoise',desc:'An individual baked pastry filled with octopus, tomato, and herbs in a thick, almost spiced sauce. Sold at every bakery in town. Eat it warm, on a bench by the canal, unaccompanied.'},
+  drink:{name:'Picpoul de Pinet',desc:'The local white wine appellation grown on the shores of the Thau lagoon. Crisp, saline, slightly citric — designed structurally to go with oysters and raw shellfish. The regional wine you will want to bring home by the case.'},
+  souvenir:{name:'Picpoul or a Tielle',desc:'The tielle travels for a day; a bottle of Picpoul de Pinet travels for months. Either one from a local producer is a better souvenir than anything sold in a tourist shop along the canal.'}
+},
+
+{
+  num:'03', name:'Grado', loc:'Italy · Friuli-Venezia Giulia', rk:'europe',
+  vs:'Venice · Trieste',
+  history:'Founded in the 5th century AD as a refuge from Barbarian invasions, when the bishops of Aquileia fled here ahead of Attila the Hun with their relics and their congregation. Grado became an important early Christian ecclesiastical center; the Basilica di Santa Eufemia dates to 579 AD and contains the mosaic-tiled floor of an earlier 4th-century church beneath it. Under Austro-Hungarian rule in the 19th century, Grado was developed as a fashionable sea-bathing resort for the Triestine and Viennese bourgeoisie — grand Art Nouveau hotels were built along the seafront, several of which still operate.',
+  culture:'The Festa della Madonna di Barbana (held in the first Sunday of July) involves a ceremonial boat procession across the lagoon to the island sanctuary of Barbana — one of the oldest Adriatic religious traditions, dating to 582 AD. The town speaks its own dialect, Gradese, a blend of Friulian and Venetian that is nearly extinct. The lagoon fishing tradition (valli da pesca — lagoon fish farms separated by reed-bordered channels) produces the eels and sea bass that define the local table.',
+  residents:'Fishing families whose connection to the lagoon is generational, retired Triestini who inherited or bought summer apartments, and a small permanent service economy. The population of around 8,000 year-round residents becomes dramatically more animated in July and August.',
+  known:'The pineta (a mature pine grove beach), the Byzantine basilicas of the castrum, the lagoon, the grand Austro-Hungarian resort architecture, extraordinary lagoon seafood, and a general atmosphere of faded-imperial comfort that feels entirely unlike anywhere else in Italy.',
+  lodging:'Apartments and flats are the main long-stay option for the market of Triestine and Friulian families who return year after year. The grand old hotels (Grand Hotel Astoria, the Bristol) offer a different register. Pensioni throughout. A well-developed and entirely Italian rental market.',
+  beach:'The "Isola del Sole" beach is long, sandy, and backed by the pineta — calm, shallow, and warm. The north Adriatic water temperature reaches 27°C in high summer. No significant surf. Excellent for families with children. Broad, flat, and civilized rather than dramatic.',
+  activities:'Walk the castrum — Grado\'s old town, a grid of narrow lanes that follows the original Roman and Byzantine street plan. Visit the Basilica di Santa Eufemia and its buried mosaic floors. Take a lagoon boat trip to the island of Barbana. Cycle the flat paths along the lagoon edge toward Aquileia, where one of the most extraordinary Roman mosaic floors in Europe lies in the basilica crypt.',
+  dish:{name:'Boreto alla Graisana',desc:'The definitively Gradesan dish: mixed fish cooked in a bone-dry broth of water, garlic, white pepper, and a splash of vinegar. Spare, precise, and ancient. Served with white polenta. Not for those expecting Italian richness — for those expecting Italian honesty.'},
+  drink:{name:'Ribolla Gialla',desc:'The indigenous Friulian white grape, produced in the Collio hills an hour away. Amber-hued, textured, mineral, and polarizing. The funkier, skin-contact versions from Friuli\'s natural wine producers are among the most distinctive whites in Italy.'},
+  souvenir:{name:'Bisato or Ribolla',desc:'Bisato — dried and cured lagoon eel — is the local product that does not travel internationally. A bottle of Ribolla Gialla from a Friulian producer (Gravner, Radikon, or any of their successors) is the other option, and significant.'}
+},
+
+{
+  num:'04', name:'Guardamar del Segura', loc:'Spain · Costa Blanca', rk:'europe',
+  vs:'Benidorm · Alicante · Torrevieja',
+  history:'The site of Phoenician and later Greek trading settlements — the Cabeza del Lucero ruins, a 5th-century BC fortified sanctuary, are on the northern edge of town. Modern Guardamar was largely destroyed and rebuilt after a catastrophic earthquake in 1829. The town\'s most distinctive feature, the massive pine and eucalyptus forest behind the beach, was planted at the end of the 19th century by an engineer named Francisco Mira as a deliberate project to stabilize the mobile dunes that were advancing toward — and threatening to engulf — the rebuilt town. It is one of the earliest large-scale coastal ecological engineering projects in Spain, and it worked.',
+  culture:'The forest (the <i>pinada</i>, 1,400 hectares) defines the town\'s identity and daily life — locals walk it at dawn and dusk. The Parque Natural El Hondo, a freshwater lagoon and wetland system 10km inland, is a serious birdwatching destination with flamingos, purple herons, and rare waders. The weekly market is a genuine fixture of local life. The town has a small but active fishing cooperative.',
+  residents:'Working Spanish families from Murcia and Valencia, some Northern European retirees (significantly fewer than in Torrevieja), fishing cooperative members and their families. A real working town with a municipal life that continues through the off-season.',
+  known:'The pinada (one of the most extraordinary planted forests on the Mediterranean coast), the long Blue Flag beach, the relative calm compared to every neighbor, El Hondo for birdwatching, and a quality of summer life that the Spanish families who rent here describe as "how the Costa Blanca used to be."',
+  lodging:'Holiday apartment rentals dominate — a well-developed Spanish domestic market, with entire flats rented by the week or fortnight through local agents and Spanish booking platforms. Some smaller hotels. Not a resort-hotel town.',
+  beach:'Long, wide, and sandy with clear, shallow Mediterranean water. Blue Flag certified. Significantly less crowded than Alicante or Torrevieja at any time of the season. The pinada comes right to the back of the dune line, creating shade and character. Gentle entry, suitable for children.',
+  activities:'Walk or cycle the pinada — the forest paths run for kilometers through pine, eucalyptus, and tamarisk. Drive to Parque Natural El Hondo for flamingo watching. Visit the archaeological site of La Rábita-Califal, a 10th-century Moorish ribat (fortified monastery) that sat at the river mouth. The Mercado Municipal on Saturday mornings is the social event of the week.',
+  dish:{name:'Arroz Caldoso con Bogavante',desc:'Brothy lobster rice — not paella, not dry, but a deep amber soupy rice swimming with the flavors of the Mediterranean lobster cooked into it. The defining dish of the Costa Blanca and far better here than in any tourist restaurant nearby.'},
+  drink:{name:'Mistela de Alicante',desc:'A fortified sweet wine made from Moscatel grapes, served cold as an aperitivo or with dessert. Local, unusual, and rarely found outside the region. Or: a very cold Estrella Damm from a beach bar, which is also correct.'},
+  souvenir:{name:'Turrón from Jijona',desc:'Almond nougat produced in the nearby village of Jijona — the origin of Spanish turrón. The soft (blando) variety from a traditional producer is a different product from the boxed version sold everywhere at Christmas. Buy it at a local confitería.'}
+},
+
+{
+  num:'05', name:'Mazagón', loc:'Spain · Huelva Coast', rk:'europe',
+  vs:'Cádiz · Costa del Sol',
+  history:'The Huelva coast is one of the most historically saturated stretches of Atlantic Europe, and one of the least visited. The Monasterio de La Rábida, 10km north of Mazagón, is where Christopher Columbus spent two years from 1491 preparing and refining his case for the westward route to Asia — the monks here became his most important advocates before the Crown. Columbus and his crews departed from the nearby port of Palos de la Frontera in August 1492. Mazagón itself grew up as a fishing and shellfish-harvesting settlement on the edge of what is now the Doñana National Park.',
+  culture:'The Romería del Rocío — the largest religious pilgrimage in Spain, drawing nearly a million participants — passes through the pine forest and marshes surrounding Mazagón on its way to the village of El Rocío. It is a spectacle of Andalusian identity: horses, ornate carretas, and weeks of slow processional movement through the landscape. The shellfish and seafood culture of the Huelva coast is as serious as anywhere in Spain — the langostinos de Huelva, prawns from the Atlantic mouth of the Guadalquivir, have a national reputation.',
+  residents:'Fishing families from Moguer and Palos de la Frontera, agricultural workers from the Huelva strawberry industry, and the permanent staff of the Doñana administration. The town itself is small — most of the permanent population lives in nearby Moguer.',
+  known:'Wild Atlantic beaches backed by red-clay cliffs, pine forest, and mobile dunes; access to Doñana National Park; the Columbus heritage sites (La Rábida, Palos, the Monumento a Colón); and langostinos de Huelva, which serious food travelers make a detour for.',
+  lodging:'The Parador de Mazagón — a state-owned historic hotel perched on the clifftop above the beach — is the headline option and worth the price for the setting. Apartments and small hotels are available in the town. Domestic Spanish holiday rental market is solid.',
+  beach:'Wide, wild Atlantic beach with some surf, backed by dramatic red-clay cliffs and mature pine trees. Stretches for many kilometers with very few people even at the height of summer. The sand is fine and light-colored, the water colder than the Mediterranean. One of the most visually striking beach settings in southern Spain.',
+  activities:'Doñana National Park guided 4WD tours — the only way to enter the protected interior — depart from El Acebuche visitor center nearby and cover the pine forest, dune systems, and marshes that support lynx, imperial eagles, and enormous flamingo colonies. Visit the Monasterio de La Rábida. Stop in Moguer, the whitewashed hometown of Nobel Prize-winning poet Juan Ramón Jiménez, whose family house is preserved as a museum.',
+  dish:{name:'Langostinos de Huelva',desc:'Atlantic prawns from the mouth of the Guadalquivir, served simply boiled in sea-salted water and nothing else. The best versions are at the simple marisquerías along the Huelva waterfront — not in Mazagón\'s resort restaurants.'},
+  drink:{name:'Fino en Rama (Condado de Huelva)',desc:'Huelva produces its own unfiltered, bone-dry fino under the Condado de Huelva appellation — less famous than Jerez but made the same way. Served ice-cold in a small glass as an aperitivo with prawns, it is one of the great Andalusian food experiences.'},
+  souvenir:{name:'Jamón Ibérico de Bellota from Jabugo',desc:'The village of Jabugo, 90km inland, is the production center for what many consider the finest cured ham in the world. Bellota means the pigs ate acorns exclusively in the dehesa oak forest. Vacuum-sealed, it travels. Buy it directly from a local carnicería.'}
+},
+
+{
+  num:'06', name:'Peniche', loc:'Portugal · Silver Coast', rk:'europe',
+  vs:'Cascais · Óbidos · The Algarve',
+  history:'A fortified peninsula whose strategic value was recognized by the Romans and whose 16th-century fortress became one of the most feared political prisons of the modern era. Under António Salazar\'s Estado Novo regime, the PIDE secret police held political prisoners here — including Álvaro Cunhal, the Communist Party leader, who escaped through the sewer system with ten others in January 1960. The escape is celebrated in Portuguese collective memory as an act of political audacity. The fortress is now a museum, and the cells are preserved exactly as they were. The town itself has operated as one of Portugal\'s most active Atlantic fishing ports since the medieval period.',
+  culture:'Surfing arrived in Peniche in the 1960s and became part of the town\'s identity well before it became a professional tour stop. The Supertubos break — a heavy, fast, barreling left-hander — hosts the WSL Championship Tour event annually. The Berlengas Islands, 11km offshore, are a protected UNESCO biosphere reserve where one of the most intact mid-Atlantic ecosystems in Europe survives. The traditional craft of rendas de bilros — bobbin lace — is still practiced by older women in the town.',
+  residents:'Fishing families (Peniche lands more Atlantic catch by tonnage than almost any other Portuguese port), surfers who arrived and never left, young Portuguese who moved from Lisbon for the cheaper and more livable pace, and the hospitality workers who serve the growing surf tourism.',
+  known:'Supertubos and the surf culture, the PIDE political prison museum, the Berlengas Islands, the live fish auction at the docks (open to visitors at dawn), and a quality of seafood that is still priced for fishermen\'s wages rather than tourist budgets.',
+  lodging:'Surf hostels and guesthouses are numerous and define the lower range. Apartment rentals for longer stays are available through local agencies and Portuguese platforms. Small hotels in the town center. Budget-to-mid range is the dominant register.',
+  beach:'Supertubos and Baleal are primarily surfing beaches rather than swimming beaches — but Baleal Island has calm, protected water on its eastern side that works for families and non-surfers. Several other beaches within 5km offer calmer conditions. The Atlantic water is cold (16–18°C even in summer) and clear.',
+  activities:'The PIDE prison museum in the Fortaleza de Peniche is not to be missed — the cells are preserved with haunting specificity. Take the ferry to the Berlengas for snorkeling over the marine reserve. Drive 20 minutes to Óbidos, the intact medieval walled town. Attend the fish auction at the docks at 6am — Peniche runs on fish, and watching the catch come in and get sorted is an education.',
+  dish:{name:'Caldeirada de Peixe',desc:'Portuguese fisherman\'s stew: layers of Atlantic fish and potatoes cooked in a light tomato and olive oil broth, finished with parsley. Every coastal village has a version; Peniche\'s, made with whatever was landed that morning, is definitive.'},
+  drink:{name:'Ginjinha or Sagres',desc:'Ginjinha — sour cherry liqueur served in a tiny cup, often with a cherry in the bottom — is a Portuguese ritual rather than a regional specialty, but Peniche\'s bars do it correctly. Pair it with a cold Sagres at a harbourfront café and the afternoon is covered.'},
+  souvenir:{name:'Rendas de Bilros (Bobbin Lace)',desc:'Handmade by older women in the town using wooden bobbins on a pillow — intricate, slow, and disappearing. Small pieces are affordable and are one of the few genuinely handmade craft souvenirs still sold in Portugal. Ask at the cultural center.'}
+},
+
+// ── AMERICAS ──────────────────────────────────────────────────────────────────
+
+{
+  num:'07', name:'Huatulco', loc:'Mexico · Oaxacan Pacific Coast', rk:'americas',
+  vs:'Cancún · Puerto Vallarta · Puerto Escondido',
+  history:'The nine bays of Huatulco were Zapotec and Chontal Maya fishing grounds long before Spanish contact. The conquistador Pedro de Alvarado sacked the region in 1531 and used the bays as a staging point for Pacific exploration. The area that would become modern Huatulco was deliberately planned in the 1980s by FONATUR — Mexico\'s federal tourism development agency — under a framework that banned high-rise construction and mandated that 70 percent of the total land area remain undeveloped. This legal protection, unusual in Mexican coastal development, is why Huatulco looks as it does: the jungle runs down to the water, the hotels are low-profile, and the bays retain most of their original character.',
+  culture:'Zapotec communities in the surrounding Sierra Sur have maintained their traditions continuously — weaving, pottery, and the mezcal-making culture that defines Oaxaca are all practiced within an hour of the coast. The Copalita Archaeological Zone, still being excavated, contains Zapotec and Mixtec ceremonial structures. Coffee is grown in the cloud forests above the bays; single-origin Huatulco coffee has developed a modest international reputation.',
+  residents:'Zapotec and mestizo families from the fishing communities that preceded the FONATUR development; service workers and their families who arrived with the hotels; and a small permanent population of Oaxacans who moved here for the coast. About 70,000 in the broader municipality.',
+  known:'Nine bays with 36 individual beaches in varying levels of accessibility and development; humpback whale watching (November through March); sea turtle nesting on protected beaches; the Mercado in La Crucecita for genuine Oaxacan food; and a sustainable development model that is, against all odds, mostly working.',
+  lodging:'Hotels range from boutique to international chains (Barceló, Dreams) but remain low-rise throughout. There is a rental villa and apartment market centered on La Crucecita (the planned town center) that is developing rapidly. Not as deep a long-term rental inventory as European destinations on this list, but growing.',
+  beach:'The bays vary significantly. Tangolunda has the resort concentration. Bahía de Cacaluta and Bahía de San Agustín require a boat or 4WD and are nearly pristine. La Entrega is calm and excellent for snorkeling directly off the beach. Pacific surf is present at exposed bays — not beginner conditions. The water is warm (28–30°C in summer) and very clear.',
+  activities:'Coffee and mezcal plantation tours in the Sierra Sur — Pluma Hidalgo for coffee, Santa Catarina Minas for the extraordinary artisanal mezcal produced there in clay pots. The Copalita Eco-Archaeological Zone. Whale watching boats from the main marina (November–March). Crocodile spotting at the Barra de la Coyulapan lagoon. The Mercado Benito Juárez in La Crucecita every morning is the best single hour available.',
+  dish:{name:'Tasajo con Tlayuda',desc:'Thin-sliced, salted, air-dried beef — a fundamental Oaxacan product — served on a large toasted tlayuda (a thin, crispy corn tortilla) with black beans, Oaxacan string cheese, and salsa. This is the Oaxacan meal. Order it at the market.'},
+  drink:{name:'Artisanal Mezcal',desc:'Specifically from the Sierra Sur producers above Huatulco, where mezcal is still made in small batches in clay or stone vessels rather than copper stills. The result is more complex and more herbal than commercial mezcal. Ask for local brands at any restaurant in La Crucecita.'},
+  souvenir:{name:'Handwoven Zapotec Textile',desc:'Rugs, table runners, and bags woven on backstrap looms in the surrounding Zapotec villages, using natural dyes. The design vocabulary is pre-Columbian. Buy directly from a weaver if possible — or from a cooperative in the market — rather than from hotel shops.'}
+},
+
+{
+  num:'08', name:'Miramar', loc:'Argentina · Buenos Aires Province', rk:'americas',
+  vs:'Mar del Plata',
+  history:'Founded in 1888 as a planned summer resort city by Argentine landowners who wanted the Atlantic coast without Mar del Plata\'s size and noise. The Bosque Municipal — a mature forest of pine, eucalyptus, and acacia that runs along the coastal bluff — was planted deliberately at the end of the 19th century to give the town a resort character. It is now old-growth by Argentine standards, and it defines Miramar\'s aesthetic identity absolutely: the approach from the north through the forest, with the Atlantic appearing in flashes through the trees, is unlike any other arrival on the bonaerense coast.',
+  culture:'Miramar was historically marketed as "the city of children" — a family-oriented alternative to Mar del Plata\'s casino culture — and the summer culture reflects this: paddleball on the beach, mate passed in rounds under the pines, volleyball at the balnearios, and the Argentine ritual of the late dinner followed by a night walk along the rambla. The annual folklore festival in January brings musicians from across the country. The Vivero Dunícola — a state tree nursery that functions as a public dune ecology park — is one of the more unusual public spaces in Argentina.',
+  residents:'A permanent population of approximately 35,000 — unusually large for a resort town — that maintains a real off-season economy. Working families, service workers, municipal employees, and some retirees from Buenos Aires who chose Miramar over the city. The demographic is entirely Argentine.',
+  known:'The Bosque Municipal, the long Atlantic coast beach, the Vivero Dunícola, the family-focused balneario culture, and an atmosphere of Argentine summer life that has changed very little in fifty years.',
+  lodging:'Apartment rentals are the dominant mode — Argentine families rent by the week or fortnight, often through Buenos Aires-based agencies or direct from owners. Casas de veraneo (dedicated summer houses) are also available. Small hotels throughout. Very affordable by any international standard.',
+  beach:'Long, wide, South Atlantic coast beach with meaningful surf and cold water — even in January, the peak of summer, water temperature is around 18°C. The beach is dramatic rather than gentle, backed by the pine forest, and very long. The Argentine beach culture of tents, mate, and elaborate food preparation makes the cold water secondary.',
+  activities:'Walk or cycle through the Bosque Municipal — several kilometers of trails under mature trees, with the Atlantic glinting through at the edges. Visit the Vivero Dunícola dune park. Day-trip to Mar del Plata for its Museo Municipal de Arte Juan Carlos Castagnino, the fishing port, and the art deco hotel architecture of the old rambla. The Casino Miramar is small and genuine.',
+  dish:{name:'Empanadas de Atún',desc:'The coastal variation on Argentina\'s national hand pie: stuffed with tuna and olive, served hot from the horno at beach-side kiosks. Also: the legendary Argentine asado, which local balnearios do on weekends at a quality that justifies the drive.'},
+  drink:{name:'Fernet con Coca',desc:'Argentina\'s unofficial national drink: Fernet-Branca (the Milanese digestivo bitters that Argentines import by the shipload) mixed with Coca-Cola, over ice, in a tall glass. Not optional at any Argentine summer gathering. Non-negotiable.'},
+  souvenir:{name:'Mate Gourd and Bombilla',desc:'The practical Argentine souvenir and the object that encodes the social ritual of Argentine life. A good gourd (dried calabash or ceramic) and a metal bombilla (straw filter) from a market stall: not expensive, genuinely used, and something you will actually bring out at home.'}
+},
+
+{
+  num:'09', name:'La Paloma', loc:'Uruguay · Rocha Department', rk:'americas',
+  vs:'Punta del Este',
+  history:'A small fishing settlement that grew slowly into a summer retreat for Montevideo\'s professional class. The Faro de La Paloma — a lighthouse built in 1874 that still operates — is the town\'s defining landmark and the organizing symbol of its identity. The Rocha department has maintained strict environmental protections since the 1970s that have kept development at a scale found nowhere else on the Atlantic coast of South America: no high-rises, no large-format hotel chains, no significant infrastructure projects have been permitted. The nearby Laguna de Rocha is part of a RAMSAR-designated wetlands system of international conservation significance.',
+  culture:'The Uruguayan summer cultural tradition is serious and specific: mate is carried everywhere, consumed communally, and treated as a social ceremony rather than a beverage. Murga — the satirical street theater tradition that defines Uruguay\'s Carnival — continues in even a small town like La Paloma. The artistic and intellectual class of Montevideo has always treated the Rocha coast as its retreat: writers, musicians, and filmmakers rent here for months. The sense of unhurried time is a cultural production, not an accident.',
+  residents:'A small permanent population of fishing families, pousada and parador owners, service workers, and a community of artists and academics who moved permanently for the quality of life. Very quiet in the off-season. The town genuinely empties.',
+  known:'The lighthouse, the wind-battered Atlantic beaches, the lagoon and wetland system, the Cabo Polonio nature reserve nearby (sea lions, no electricity, accessible only by 4WD), and the reputation as the honest alternative to Punta del Este\'s conspicuous wealth.',
+  lodging:'Cabañas — self-contained cabins, often in small complexes on the edge of town — are the definitive La Paloma accommodation. Some small hotels and apartments. The rental market for the full summer season is active and well-organized through Uruguayan holiday agencies.',
+  beach:'Wide, windswept, South Atlantic beach with meaningful surf and powerful waves. The water is cold and the undertow is real — lifeguards operate at designated beaches. La Pedrera, 15km north, is more dramatic. The beaches are often nearly empty even in January. Not tropical; northern-hemisphere-Atlantic in character.',
+  activities:'Day-trip or overnight to Cabo Polonio — a sand spit accessible only by 4WD truck from the highway, where a small community lives without electricity, mains water, or mobile signal, alongside a colony of 2,000 sea lions. The Laguna de Rocha for birding: capybara, caimans, nutria, and rare waders are all present. Aguas Dulces, another even smaller beach village 50km north. The lighthouse climb at dusk.',
+  dish:{name:'Chivito',desc:'Uruguay\'s national sandwich: thinly sliced beef fillet, ham, mozzarella, fried or hard-boiled egg, olives, tomato, and lettuce on a soft roll, with mayonnaise and mustard. Filling, unpretentious, and better at a simple restaurant in La Paloma than at any Punta del Este restaurant that charges triple the price.'},
+  drink:{name:'Medio y Medio',desc:'A uniquely Uruguayan drink: half still white wine, half sparkling wine, served cold in a wine glass. Light, gently festive, and suited to the particular quality of a Rocha afternoon. Or: a glass of Tannat, Uruguay\'s signature red grape, from a Montevideo bodega.'},
+  souvenir:{name:'Amethyst Geode or Uruguayan Tannat',desc:'Uruguay\'s interior produces extraordinary amethyst geodes — deep purple, genuinely beautiful, and sold at market stalls throughout the coast at prices far below what they command internationally. Or a bottle of Tannat, the wine that defines Uruguayan viticulture.'}
+},
+
+{
+  num:'10', name:'Imbassaí', loc:'Brazil · Bahia (Linha Verde)', rk:'americas',
+  vs:'Salvador · Praia do Forte · Porto Seguro',
+  history:'A small fishing village on the Linha Verde — the coastal highway that runs north from Salvador toward the Sergipe border — that began attracting upscale Brazilian vacationers in the 1990s when the road was paved and the area became accessible to families from Salvador and São Paulo. The village is built at the mouth of the Rio Imbassaí, where the river meets the Atlantic between coconut palm groves and native restinga vegetation (the Atlantic coastal scrub ecosystem). Environmental designation has protected this foz from the resort development that consumed Praia do Forte, 20km south.',
+  culture:'Bahia\'s Afro-Brazilian cultural inheritance runs through every aspect of Imbassaí — the food, the music, the spiritual practice. Candomblé ceremonies take place in the surrounding communities throughout the year. Capoeira is practiced on the beach. The cooking is rooted in the West African ingredients brought by enslaved people — dendê palm oil, dried shrimp, coconut milk — that define Bahian cuisine as categorically distinct from the rest of Brazil.',
+  residents:'Fishing families from the original village (still active), pousada and villa owners who moved from Salvador, and a small service economy. The population is tiny and very quiet in the off-season. January is when Bahian and São Paulo families arrive en masse in rental groups.',
+  known:'The river mouth beach (foz), the coconut palm landscape, the quiet luxury rental villa market, the proximity to Praia do Forte\'s TAMAR sea turtle project, and a quality of natural setting that Praia do Forte traded away decades ago.',
+  lodging:'Pousadas (Brazilian boutique guesthouses, typically with a pool and restaurant) and private villa rentals are the dominant modes. The rental market for large houses accommodating extended Brazilian families is well-developed. This is how Brazilians vacation: in groups, in houses, for weeks.',
+  beach:'The river mouth creates a natural swimming area on one side where the current is negligible and the water is warm and calm. The Atlantic-facing ocean beach on the other side has gentle waves and lines of coconut palms. Both are beautiful and neither is crowded except in peak January.',
+  activities:'The Reserva da Sapiranga — a corridor of restinga and Atlantic forest — has hiking and birding trails beginning at the edge of the village. The TAMAR sea turtle conservation project at Praia do Forte is worth the 20-minute drive, especially at nesting season. Salvador is an essential day-trip or overnight: the Pelourinho historic center, the Mercado Modelo, the Bonfim church. The village artisan market has handmade leather goods and ceramics.',
+  dish:{name:'Moqueca Baiana',desc:'The Bahian fish stew: fresh fish (often grouper or shrimp) cooked in a clay pot with dendê palm oil, coconut milk, tomato, onion, and cilantro. A different dish entirely from the Capixaba version of the south — richer, more complex, and built from an African culinary logic. Non-negotiable in Bahia.'},
+  drink:{name:'Caipirinha com Cachaça Regional',desc:'The canonical Brazilian cocktail — cachaça, lime, and sugar — made here with local cachaça from the Recôncavo Baiano, the sugarcane heartland an hour from the coast. The regional cachaça is funkier and more interesting than the Leblon served at airport bars. Or: agua de coco from a green coconut opened at the beach, which is also correct.'},
+  souvenir:{name:'Bahian Artisan Goods or Dendê Oil',desc:'Handwoven basket goods, leather sandals, and ceramic pieces from the village market. Or a bottle of genuine Bahian dendê palm oil — the essential cooking ingredient — from a local producer: it is available nowhere else at this quality and travels well sealed.'}
+},
+
+// ── ASIA-PACIFIC ──────────────────────────────────────────────────────────────
+
+{
+  num:'11', name:'Quy Nhon', loc:'Vietnam · Bình Định Province', rk:'asia',
+  vs:'Da Nang · Hội An',
+  history:'The capital of Bình Định province, Quy Nhon sits in the historical territory of the Cham Kingdom — a Hinduized maritime civilization that controlled the central Vietnamese coast from the 2nd to 15th centuries. The region has some of the best-preserved Cham towers in Vietnam: the Tháp Đôi (twin towers) are in the city itself, and several more extraordinary sites are in the surrounding hills. Quy Nhon was also the origin point of the Tây Sơn Rebellion in the 1770s — the insurrection that briefly unified all of Vietnam under three brothers before the Nguyễn dynasty reasserted control. The city\'s French colonial heritage is visible in a small collection of early 20th-century administrative buildings near the waterfront.',
+  culture:'Bình Định is considered the homeland of Vietnamese <i>Võ cổ truyền</i> — traditional Vietnamese martial arts — and the tradition is still actively practiced and performed in the province. The seafood culture is extraordinary and built on a scale of abundance and freshness that surprises even Vietnamese visitors from other cities. The Cham heritage is present not only in the architecture but in the descendant Cham community, who maintain elements of language, textile weaving, and ceramics.',
+  residents:'A real provincial Vietnamese city of approximately 300,000: fishing families, Cham descendants, agricultural workers, civil servants, and a growing service sector. Not a tourist economy. The Vietnamese domestic visitors who come tend to stay quietly, eat obsessively, and return.',
+  known:'The Cham towers (some of the finest 12th-century Hindu architecture in Southeast Asia), the beaches of Kỳ Co and Bãi Xép (increasingly considered among Vietnam\'s most beautiful), the hyperlocal seafood and bún chả cá noodle soup, and the martial arts tradition.',
+  lodging:'A mix of simple local guesthouses, a few international resort hotels (FLC, and more recently Anantara near the Kỳ Co area), and homestays. The local end is very affordable. Rental infrastructure for independent longer stays is developing but not yet deep. Coming quickly.',
+  beach:'Long main city beach — wide, sandy, and mostly crowd-free. Kỳ Co Beach, accessible by boat from the Nhơn Lý fishing village (30 minutes), is turquoise-coved and genuinely extraordinary. Bãi Xép is a tiny fishing village bay of the kind that no longer exists along most of the Vietnamese coast. The window on this uncrowded quality is measured in years, not decades.',
+  activities:'The Cham towers: Tháp Đôi in the city, and the remarkable Bánh Ít and Dương Long tower complexes inland (12th-century, structurally daring, almost entirely unvisited). The Quy Nhon Museum. The fish market at 4am on the waterfront — one of the most intense fish market experiences in Vietnam. Nhơn Lý fishing village. A Bình Định martial arts performance if one can be arranged through a local contact.',
+  dish:{name:'Bún Chả Cá Quy Nhon',desc:'A rice noodle soup unique to Bình Định: fish cakes grilled over charcoal, floating in a broth made with fermented shrimp paste (mắm ruốc) and pork. The broth is deeply funky, intensely savory, and unlike anything served elsewhere in Vietnam. Eaten for breakfast at a plastic-stool street kitchen for roughly a dollar.'},
+  drink:{name:'Rượu Bàu Đá',desc:'A rice wine distilled in the village of Bàu Đá — famously potent (around 45% ABV), clear, and drunk straight from small ceramic cups. It is the local spirit, the celebratory drink, and the thing that Bình Định people give each other as gifts. A small ceramic bottle costs very little.'},
+  souvenir:{name:'Bàu Đá Rice Wine (Ceramic Bottle)',desc:'The small, hand-thrown ceramic bottle that the rice wine comes in is the souvenir within the souvenir. Alternatively: dried seafood from the market (intensely flavored shrimp or squid, vacuum-packed) or a piece of handwoven Cham textile if one can be found through a local contact.'}
+},
+
+{
+  num:'12', name:'Baler', loc:'Philippines · Aurora Province', rk:'asia',
+  vs:'Boracay · El Nido · Siargao',
+  history:'Baler is where the surfing origin story of the Philippines is written — and where one of the most quixotic military holdouts in history played out. The Siege of Baler (1898–1899) saw a Spanish garrison hold the local church for 337 days after the Spanish-American War had ended, refusing to believe that Spain had surrendered and the war was over. The last Spanish soldiers to lay down arms anywhere in the Philippines did so here. The Church of Our Lady of the Assumption, where they held out, still stands and still holds mass. The surfing connection is attributed to the film <i>Apocalypse Now</i> (partially shot in the region in the late 1970s), whose crew allegedly left surfboards behind — and local boys learned to use them.',
+  culture:'Aurora province has a strong identity as a frontier region: accessed by mountain road from Manila, bordered by the Sierra Madre (the Philippines\' longest mountain range), and facing the open Pacific. The Agta people — one of the indigenous Negrito groups of the Philippines — maintain communities in the mountain interior. The Filipino summer pilgrimage culture is present: Manila families drive the 240km mountain road for a week at the beach, and the social infrastructure of the town is designed around that ritual.',
+  residents:'Farming and fishing families from the Aurora Province lowlands, a community of surfers and surf instructors who arrived and settled, indigenous Agta communities in the mountain barangays, and the service workers who sustain the growing tourist infrastructure. About 50,000 in the municipality of Baler.',
+  known:'Sabang Beach and its surfable breaks, the Spanish siege church, the waterfalls and jungle interior of Aurora Province, and a reputation as the most accessible legitimate surf and nature destination from Manila without an internal flight.',
+  lodging:'Budget guesthouses, surf camps (basic but functional), and a growing number of small boutique spots. Mid-market to budget is the dominant register. Long-term apartment rental is developing but not formalized. Not luxury-capable but perfectly functional for a week or two.',
+  beach:'Sabang Beach — dark volcanic sand, consistent surf year-round (particularly November–April), and a dramatic Pacific character. The water is not crystal-blue tropical but the waves are real. Dicasalarin Cove, accessible by trail or boat, has turquoise water in a protected bay of striking beauty.',
+  activities:'Ditumabo Falls (locally called Mother Falls) — a significant trek through jungle to a 25-meter waterfall. Ampere Beach, a more dramatic and less-visited cove south of Sabang. Balete Park, where an estimated 600-year-old balete tree — enormous, strangler-fig-like, root-cathedral — is a genuinely impressive natural monument. The Museo de Baler has a small but well-organized account of the siege. Kayaking the Dungaw River.',
+  dish:{name:'Kilawin',desc:'The Filipino answer to ceviche: raw fish (or occasionally meat) cured in cane vinegar and coconut vinegar with ginger, chili, and onion. The fresh catch at Baler\'s simple beachfront kitchens makes this the best way to start a meal there. Order it alongside garlic rice and a Red Horse.'},
+  drink:{name:'Lambanog',desc:'Coconut palm wine distilled from the sap of the nipa palm — clear, strong (40–45% ABV), and very local. Served straight or mixed with fruit juice. The Filipino craft spirits movement has reached Lambanog; some producers are making aged and flavored versions worth seeking out.'},
+  souvenir:{name:'Rattan or Bamboo Weaving',desc:'Bags, baskets, and household goods woven by Agta and Aurora Province artisans using rattan and bamboo from the mountain forest. Functional, genuinely handmade, and not yet commodified into tourist-store versions. The weekly market in Baler town is where to look.'}
+},
+
+{
+  num:'13', name:'Shimoda', loc:'Japan · Izu Peninsula', rk:'asia',
+  vs:'Atami · Okinawa · Kyoto',
+  history:'Shimoda is where Commodore Matthew Perry\'s Black Ships anchored in 1854, forcing Japan to sign the Convention of Kanagawa and end 220 years of deliberate national isolation. The first American consul, Townsend Harris, arrived in 1856 and lived in the Gyokusen-ji temple while negotiating the Harris Treaty — his interpreter\'s local companion, Okichi, became one of the most tragic and romanticized figures of the Meiji transition. The town has a remarkably preserved collection of namako-kabe (black tile and white plaster) merchant houses from the period. The Izu Peninsula itself has been a retreat from the capital since the Heian period (794–1185), when court nobles came for the onsen.',
+  culture:'Onsens (thermal baths) are the organizing principle of Izu Peninsula culture — Shimoda has multiple public baths fed by geothermal water, and the ryokan system is built around the ritual of soaking, eating, and sleeping. The spring flowers are famous: white ajisai (hydrangea) in June, kawazu cherry blossoms in late February. The dried and fresh fish culture is serious: kinmedai (golden eye snapper), spiny lobster (ise-ebi), and abalone are caught in the Sagami Bay and appear on every ryokan menu.',
+  residents:'A working fishing and agricultural town of about 23,000 permanent residents: fishing families, ryokan operators, agriculture workers (citrus and wasabi are grown in the surrounding hills), and some second-home owners from Tokyo. The city has a genuinely year-round economy.',
+  known:'The Perry/Black Ships historical heritage; Shirahama Beach (white sand, unusual in Japan); the onsen culture; the Izu fresh seafood; the spring flower seasons; and a Perry Road — a preserved canal-side walking street of old merchant houses — that is one of the more quietly atmospheric streets in Japan.',
+  lodging:'Ryokan — traditional Japanese inns offering tatami rooms, in-room kaiseki dinner service, and shared or private onsen baths — are the dominant and most meaningful accommodation mode. Some Western-style hotels and guesthouses exist. The ryokan rate typically includes dinner and breakfast: a specific and ceremonial hospitality tradition.',
+  beach:'Shirahama Beach is the main beach — white sand (the quartz from the cliffs gives it its unusual color), clear Pacific water, and gentle waves. The Kuroshio current keeps the water warmer than the latitude would suggest. Iro-Zaki at the southern tip has more dramatic scenery but rougher conditions. Water temperature reaches 26°C in August.',
+  activities:'Perry Road — the preserved canal-side street of namako-kabe merchant houses from the 1850s–1870s. Ryosen-ji, the temple where the Convention of Kanagawa was negotiated (1854). The cable car to Nesugata-yama for the panorama over the Izu coast. Onsen hopping between public baths in the town. The Shimoda Floating Aquarium in the harbor. Day trip to the spectacular Cape Iro-Zaki lighthouse at the peninsula\'s tip. Wasabi farm visits in the mountain interior.',
+  dish:{name:'Kinmedai Sashimi or Sushi',desc:'Golden eye snapper, caught in the deep, cold water of the Sagami Bay, is the prestige fish of the Izu coast: firm, fatty, and distinctive. At a Shimoda sushiya, eating it over a counter with two pieces of local nigiri, is the correct meal. Spiny lobster (ise-ebi) grilled or miso-simmered is the other landmark choice.'},
+  drink:{name:'Izu Craft Sake',desc:'The Izu Peninsula has several respected sake breweries using local mountain spring water and regional rice. Ask at any ryokan for the tōji\'s recommendation of local nihonshu. Alternatively: the Izu citrus shochu — made from the locally grown citrus — is an unusual and distinctly place-specific spirit.'},
+  souvenir:{name:'Wasabi Products or Dried Fish',desc:'Real wasabi — the fresh-grated rhizome, not the green horseradish paste — is grown in the cold mountain streams of the Izu interior. Wasabi products (salt, oil, dried wasabi) from Izu producers are the genuine article. Alternatively: dried kinmedai or horse mackerel from a fishmonger on the harbor, vacuum-packed.'}
+},
+
+// ── BLACK SEA / RED SEA ───────────────────────────────────────────────────────
+
+{
+  num:'14', name:'Batumi', loc:'Georgia · Adjara (Black Sea)', rk:'other',
+  vs:'Tbilisi · Baku · Yerevan',
+  history:'Ceded by the Ottoman Empire to Imperial Russia in 1878, Batumi grew rapidly over the following decades as the southern terminus of a Baku oil pipeline — one of the wealthiest and most strategically important ports on the Black Sea at the turn of the 20th century. The Art Nouveau architecture of the old town dates from this oil-boom period. Under Soviet rule, Batumi was developed as the USSR\'s subtropical resort city: palm trees were planted along the seafront, sanatoriums were built for factory workers from across the union, and the Black Sea beach became the summer destination for Georgian, Azerbaijani, Armenian, and Russian vacationers alike. Stalin had a personal dacha built in the suburb of Makhinjauri, where he vacationed in the 1930s.',
+  culture:'Adjarian cuisine is distinct from eastern Georgian cooking: it uses more walnut paste, adjika chili paste, and kidney beans, and is less dominated by the meat dishes of the eastern highlands. The Adjarian khachapuri — a boat-shaped pastry filled with melted sulguni cheese, topped with a raw egg and a knob of butter — is the dish that defines Georgian food internationally. The casino economy (Batumi is one of the few places in the region where gambling is legal and prominent) gives the waterfront strip an unusual register: big hotels, neon, and a sense of holiday excess alongside the palm trees.',
+  residents:'Georgian Adjarians, a significant Russian-speaking permanent population (Russian as a second language is common among older residents), Azerbaijani and Armenian communities, some Turkish traders. A real city of 155,000 with a year-round economy. One of the fastest-developing cities in the Caucasus.',
+  known:'The Adjarian khachapuri, the Black Sea boardwalk and its eclectic new architecture, the casino hotels, the Batumi Botanical Garden (one of the finest in the Caucasus), Stalin\'s Dacha museum, and a subtropical atmosphere — palms, citrus, persimmons — that feels entirely anomalous at this latitude.',
+  lodging:'Full range: budget guesthouses to casino resort hotels. The apartment rental market is very deep and affordable — driven by the enormous Azerbaijani and former-Soviet visitor market. Mid-range apartments in the city center are the best value proposition. AirBnB functions well here.',
+  beach:'Pebble beach — the Black Sea coast at Batumi is pebble and cobble, not sand. Bring or rent beach shoes. The water is warm (24–26°C in summer) and clean, and the pebble beach is backed by the palm-lined boardwalk. The beach culture is boisterous, multigenerational, and very Caucasian in its festivity.',
+  activities:'The Batumi Botanical Garden (founded 1912, 111 hectares on a headland above the sea, containing extraordinary subtropical collections from every continent) is a genuine destination and underrated internationally. Stalin\'s Dacha in Makhinjauri — a surprisingly intimate museum of Soviet power aesthetics. The old town Art Nouveau buildings. The cable car up Anuria Hill for the city panorama. Winery visits to the Adjarian producers in the Kintrishi valley.',
+  dish:{name:'Adjarian Khachapuri',desc:'The canoe-shaped bread boat filled with molten sulguni cheese, topped with a whole raw egg and a large knob of butter. The technique: mix the egg and butter into the cheese with the bread\'s torn edge and eat immediately. Not a snack — a full meal. The version here is the origin and the standard.'},
+  drink:{name:'Chacha',desc:'Georgian grape marc spirit — clear, potent (typically 55–60% ABV), and drunk straight at room temperature or slightly chilled. Made from the pressed grape skins left after wine production, it is the Georgian grappa. Every family makes or knows a producer. The Adjarian versions are worth seeking out separately from the commercial brands.'},
+  souvenir:{name:'Churchkhela and Chacha',desc:'Churchkhela — walnuts threaded on a string and dipped repeatedly in thickened grape juice until they form a sausage-shaped candy — is the Georgian road-food and the souvenir that everyone takes home. Buy from a street vendor, not a tourist shop. A bottle of local chacha completes the picture.'}
+},
+
+{
+  num:'15', name:'Marsa Alam', loc:'Egypt · Red Sea Coast', rk:'other',
+  vs:'Hurghada · Sharm el-Sheikh',
+  history:'A small Ababda Bedouin fishing settlement until the 1990s, when Egyptian and European dive operators recognized that the southern Red Sea coast here had reef quality, visibility, and marine biodiversity that the already-developed northern resorts could not match. An international airport was built in 2003, and the town has grown steadily — but far more slowly and at far smaller scale than Hurghada or Sharm. The surrounding Eastern Desert was crossed by ancient trade routes between the Nile Valley and the Red Sea, and the Wadi Hammamat (an hour inland) contains thousands of pharaonic inscriptions and quarry marks from expeditions dating back to the Old Kingdom, 4,500 years ago. The Ababda Bedouin still maintain communities in the desert hinterland.',
+  culture:'The dive community culture is the social fabric of Marsa Alam — an international, multilingual, permanent-transient population of instructors and dive guides who have built a modest but genuine subculture around the reef. The Ababda Bedouin have adapted to the tourism economy while maintaining their desert-herding traditions, language, and hospitality customs. The Eastern Desert landscape — red granite mountains dropping to the sea — creates a physical drama absent from the flat, white, resort-corridor beaches of Hurghada.',
+  residents:'Ababda Bedouin families (some year-round in the desert hinterland, some working in the town), Egyptian dive and hotel workers from throughout the country, some permanent expatriate dive instructors and liveaboard operators. Marsa Alam itself is a small, functional town — not polished, but not hostile.',
+  known:'The finest diving in Egypt: dugong sightings at Marsa Abu Dabbab, oceanic whitetip sharks at Elphinstone Reef, hammerheads at the Brothers Islands (liveaboard), pristine coral gardens at a dozen sites accessible by boat or from the shore. Wadi el-Gemal National Park. The solitude relative to Hurghada and Sharm.',
+  lodging:'Dive resort hotels — smaller and more functional than the Hurghada megaplexes — are the primary accommodation mode. Liveaboard dive boats offer week-long itineraries covering the outer reefs and islands. An apartment and villa market for longer independent stays is developing. Mid-range resort hotel is the sweet spot.',
+  beach:'The physical beach experience varies by site: Marsa Abu Dabbab has a sandy lagoon beach with a house reef and is the best all-round beach. Most other sites offer direct reef entry rather than classic swimming beach conditions. The mountains-to-sea landscape is dramatic and distinctive. The light here — Red Sea light in late afternoon — is something photographers return for.',
+  activities:'Wadi el-Gemal National Park: Ababda Bedouin guides lead desert treks to the ancient pharaonic gold mining sites at Bir Umm Fawakhir, through gorges and wadi systems where frankincense trees still grow. Wadi Hammamat (2hrs inland) for the pharaonic quarry inscriptions — one of the most significant open-air archaeological sites in Egypt, almost never visited. The Berenice Troglodytica ancient harbor ruins, 95km south — a Ptolemaic-era trading port at the edge of the known world. Desert safari by quad or camel at sunset.',
+  dish:{name:'Sayyadiyya',desc:'The Egyptian fisherman\'s rice: fish (typically red snapper or grouper) cooked in a spiced broth, the broth then used to cook the rice, which is served topped with the fish and caramelized onion. The whole thing is seasoned with cumin, coriander, and bay. Simple, deeply savory, and found at the waterfront seafood restaurants serving working Egyptians.'},
+  drink:{name:'Karkadeh (Cold)',desc:'Dried hibiscus flowers brewed into a deep-crimson tea, sweetened and served over ice: the Egyptian national cold drink and genuinely refreshing in 40°C heat. At resorts, every drink is available; outside them, karkadeh is what is on offer and it is the correct choice. Stella beer (Egyptian lager) is the other option at any establishment with a license.'},
+  souvenir:{name:'Eastern Desert Stone Goods or Ababda Textiles',desc:'Alabaster and colored desert stone carved into small pieces by local craftspeople — bowls, small sculptures, incense holders — using stone quarried from the Eastern Desert. Ask that nothing contains coral or reef material. Ababda woven camel blankets and bags, if bought through a community arrangement rather than a hotel shop, are the other meaningful option.'}
+}
+
+]; // end towns array
+
+function renderCards(filter){
+  const grid = document.getElementById('cardsGrid');
+  grid.innerHTML = '';
+  let visible = 0;
+
+  towns.forEach(t => {
+    if(filter !== 'all' && t.rk !== filter) return;
+    visible++;
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.setProperty('--rc', RC[t.rk]);
+    card.dataset.region = t.rk;
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-num">${t.num}</div>
+        <div class="card-title">
+          <div class="card-name">${t.name}</div>
+          <div class="card-loc">${t.loc}</div>
+          <div class="vs-tag">
+            <span class="vs-word">vs</span>
+            <span class="vs-name">${t.vs}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="sect">
+          <div class="slabel">History</div>
+          <div class="stext">${t.history}</div>
+        </div>
+        <div class="sect">
+          <div class="three">
+            <div>
+              <div class="slabel">Culture</div>
+              <div class="stext">${t.culture}</div>
+            </div>
+            <div>
+              <div class="slabel">Year-round residents</div>
+              <div class="stext">${t.residents}</div>
+            </div>
+            <div>
+              <div class="slabel">Known for</div>
+              <div class="stext">${t.known}</div>
+            </div>
+          </div>
+        </div>
+        <div class="sect">
+          <div class="three">
+            <div>
+              <div class="slabel">Lodging</div>
+              <div class="stext">${t.lodging}</div>
+            </div>
+            <div>
+              <div class="slabel">Beach quality</div>
+              <div class="stext">${t.beach}</div>
+            </div>
+            <div>
+              <div class="slabel">Beyond the beach</div>
+              <div class="stext">${t.activities}</div>
+            </div>
+          </div>
+        </div>
+        <div class="sect" style="border-bottom:none">
+          <div class="trio">
+            <div class="trio-cell">
+              <div class="trio-label">Try</div>
+              <div class="trio-name">${t.dish.name}</div>
+              <div class="trio-desc">${t.dish.desc}</div>
+            </div>
+            <div class="trio-cell">
+              <div class="trio-label">Drink</div>
+              <div class="trio-name">${t.drink.name}</div>
+              <div class="trio-desc">${t.drink.desc}</div>
+            </div>
+            <div class="trio-cell">
+              <div class="trio-label">Bring home</div>
+              <div class="trio-name">${t.souvenir.name}</div>
+              <div class="trio-desc">${t.souvenir.desc}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  if(visible === 0){
+    grid.innerHTML = '<p style="color:var(--text-c);padding:40px 0;text-align:center;font-size:14px;">No destinations in this region.</p>';
+  }
+}
+
+document.getElementById('filterBar').addEventListener('click', e => {
+  if(!e.target.matches('.filter-btn')) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  renderCards(e.target.dataset.region);
+});
+
+renderCards('all');
+</script>
+</body>
+</html>
